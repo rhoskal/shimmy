@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
   outputs =
     { self, nixpkgs }:
@@ -42,12 +42,12 @@
                 odoc
               ])
               ++ (
-                if stdenv.isLinux then
+                if stdenv.hostPlatform.isLinux then
                   [
                     inotify-tools
                     libnotify
                   ]
-                else if stdenv.isDarwin then
+                else if stdenv.hostPlatform.isDarwin then
                   [
                     terminal-notifier
                     apple-sdk
