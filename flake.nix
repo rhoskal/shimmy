@@ -78,7 +78,7 @@
 
               # Automatically install common dev tools
               opam install --deps-only . -y
-              opam install utop ocaml-lsp-server -y
+              opam install utop -y
             '';
           };
         }
